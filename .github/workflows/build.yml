@@ -1,0 +1,19 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ascendant-skill-tree-1.21.1-github
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: bash gradlew build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ascendant-skill-tree
+          path: ascendant-skill-tree-1.21.1-github/build/libs/*.jar
